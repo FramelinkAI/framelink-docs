@@ -37,10 +37,12 @@ Ask your IT department for your proxy URL, then add `--proxy` to your MCP server
       "args": [
         "-y",
         "figma-developer-mcp",
-        "--figma-api-key=YOUR-KEY",
         "--proxy=http://your-proxy:8080",
         "--stdio"
-      ]
+      ],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -176,9 +178,11 @@ Then run `chmod +x /usr/local/bin/npx-for-claude` to make it executable. Update 
       "args": [
         "-y",
         "figma-developer-mcp",
-        "--figma-api-key=YOUR-KEY",
         "--stdio"
-      ]
+      ],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }

@@ -35,20 +35,7 @@ Or the `FIGMA_API_KEY` environment variable, in your shell or in a `.env` file:
 FIGMA_API_KEY=figd_xxxxxx
 ```
 
-In an MCP client config, pass it in `args`:
-
-```json
-{
-  "mcpServers": {
-    "Framelink_Figma_MCP": {
-      "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
-    }
-  }
-}
-```
-
-Or in `env`:
+In an MCP client config, pass it in `env`, which keeps it out of process listings:
 
 ```json
 {

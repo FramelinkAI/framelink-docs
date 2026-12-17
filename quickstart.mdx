@@ -31,9 +31,10 @@ Set up the Framelink MCP for Figma server for me. Work through these steps in or
 5. Once I give you the token, add the MCP server to whichever harness you are running in right now. Look up that harness's own MCP configuration format and file location rather than guessing; if you aren't sure which harness you're in, ask me. The server is:
 
      command: npx
-     args:    -y figma-developer-mcp --figma-api-key=YOUR-KEY --stdio
+     args:    -y figma-developer-mcp --stdio
+     env:     FIGMA_API_KEY=YOUR-KEY
 
-   Replace YOUR-KEY with the token I gave you.
+   Replace YOUR-KEY with the token I gave you. Put it in the server's environment variables, not its args, so it doesn't show up in process listings.
 
    On Windows, npx is a batch file that most MCP clients can't launch directly. Use "cmd" as the command and put "/c", "npx" at the front of the args instead.
 
@@ -82,7 +83,7 @@ The most common clients are below. For anything else, see [other editors and age
 Run this command in your terminal. See the [Claude Code MCP docs](https://docs.anthropic.com/en/docs/claude-code/mcp) for more info.
 
 ```bash
-claude mcp add Framelink_Figma_MCP -- npx -y figma-developer-mcp --figma-api-key=YOUR-KEY --stdio
+claude mcp add Framelink_Figma_MCP -e FIGMA_API_KEY=YOUR-KEY -- npx -y figma-developer-mcp --stdio
 ```
 </Tab>
 
@@ -96,7 +97,10 @@ Or paste the following into your `~/.cursor/mcp.json` file. You can also install
   "mcpServers": {
     "Framelink_Figma_MCP": {
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -111,7 +115,10 @@ Add this to your Antigravity MCP config file. See the [Antigravity MCP docs](htt
   "mcpServers": {
     "Framelink_Figma_MCP": {
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -124,7 +131,10 @@ Add the following to your Codex configuration. See [OpenAI Codex](https://github
 ```toml
 [mcp_servers.Framelink_Figma_MCP]
 command = "npx"
-args = ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+args = ["-y", "figma-developer-mcp", "--stdio"]
+
+[mcp_servers.Framelink_Figma_MCP.env]
+FIGMA_API_KEY = "YOUR-KEY"
 ```
 </Tab>
 
@@ -136,7 +146,10 @@ Add this to your OpenCode configuration file. See the [OpenCode MCP docs](https:
   "mcp": {
     "Framelink_Figma_MCP": {
       "type": "local",
-      "command": ["npx", "-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"],
+      "command": ["npx", "-y", "figma-developer-mcp", "--stdio"],
+      "environment": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      },
       "enabled": true
     }
   }
@@ -152,7 +165,10 @@ Use the **Add manually** feature and fill in the JSON configuration. See the [Tr
   "mcpServers": {
     "Framelink_Figma_MCP": {
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -169,8 +185,10 @@ Use the **Add manually** feature and fill in the JSON configuration. See the [Tr
   "mcpServers": {
     "Framelink_Figma_MCP": {
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"],
-      "env": {},
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      },
       "disabled": false,
       "autoApprove": []
     }
@@ -192,7 +210,10 @@ Add this to your VS Code MCP config file. See the [VS Code MCP docs](https://cod
     "Framelink_Figma_MCP": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -203,7 +224,7 @@ Add this to your VS Code MCP config file. See the [VS Code MCP docs](https://cod
 Run this command in your terminal, then `/reload` any open Pi session. Requires Pi 0.99 or later. See the [Pi MCP docs](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/mcp.md) for more info.
 
 ```bash
-pi mcp add Framelink_Figma_MCP -- npx -y figma-developer-mcp --figma-api-key=YOUR-KEY --stdio
+pi mcp add Framelink_Figma_MCP --env FIGMA_API_KEY=YOUR-KEY -- npx -y figma-developer-mcp --stdio
 ```
 </Tab>
 
@@ -222,7 +243,10 @@ Add this to your Amazon Q Developer CLI configuration file. See the [Amazon Q De
   "mcpServers": {
     "Framelink_Figma_MCP": {
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -253,7 +277,10 @@ amp mcp add Framelink_Figma_MCP -- npx -y figma-developer-mcp --figma-api-key=YO
     {
       "name": "Framelink_Figma_MCP",
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   ]
 }
@@ -270,7 +297,10 @@ Open **Settings**, navigate to **Plugins**, and enter the following configuratio
   "mcpServers": {
     "Framelink_Figma_MCP": {
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -287,7 +317,10 @@ Open Claude Desktop, go to **Settings**, then **Developer**, and edit your `clau
   "mcpServers": {
     "Framelink_Figma_MCP": {
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -307,7 +340,10 @@ Open Claude Desktop, go to **Settings**, then **Developer**, and edit your `clau
   "mcpServers": {
     "Framelink_Figma_MCP": {
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -327,7 +363,10 @@ Open `~/.copilot/mcp-config.json` and add the following configuration:
     "Framelink_Figma_MCP": {
       "type": "local",
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -363,7 +402,10 @@ Add this to your Crush configuration file. See the [Crush MCP docs](https://gith
     "Framelink_Figma_MCP": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -384,7 +426,7 @@ See the [Emdash repository](https://github.com/generalaction/emdash) for more in
 Factory's droid supports MCP servers through its CLI. See the [Factory MCP docs](https://docs.factory.ai/cli/configuration/mcp) for more info.
 
 ```bash
-droid mcp add Framelink_Figma_MCP "npx -y figma-developer-mcp --figma-api-key=YOUR-KEY --stdio"
+droid mcp add Framelink_Figma_MCP "npx -y figma-developer-mcp --stdio" --env FIGMA_API_KEY=YOUR-KEY
 ```
 
 </Accordion>
@@ -398,7 +440,10 @@ Open the Gemini CLI settings file at `~/.gemini/settings.json` and add the follo
   "mcpServers": {
     "Framelink_Figma_MCP": {
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -418,7 +463,10 @@ Open the Gemini CLI settings file at `~/.gemini/settings.json` and add the follo
   "mcpServers": {
     "Framelink_Figma_MCP": {
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -439,7 +487,10 @@ Create `.kilocode/mcp.json` in your project directory with the following configu
   "mcpServers": {
     "Framelink_Figma_MCP": {
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -459,7 +510,10 @@ You can also configure it via the Kilo Code UI under **Settings** → **MCP Serv
   "mcpServers": {
     "Framelink_Figma_MCP": {
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -482,9 +536,11 @@ See [LM Studio MCP support](https://lmstudio.ai/blog/lmstudio-v0.3.17) for more 
 
 ```json
 {
-  "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"],
+  "args": ["-y", "figma-developer-mcp", "--stdio"],
   "command": "npx",
-  "env": {}
+  "env": {
+    "FIGMA_API_KEY": "YOUR-KEY"
+  }
 }
 ```
 
@@ -506,7 +562,10 @@ See [Perplexity's MCP documentation](https://www.perplexity.ai/help-center/en/ar
   "mcpServers": {
     "Framelink_Figma_MCP": {
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -523,7 +582,7 @@ You can use the CLI or add the config manually. See the [Qwen Code MCP docs](htt
 **CLI**
 
 ```bash
-qwen mcp add Framelink_Figma_MCP npx -y figma-developer-mcp --figma-api-key=YOUR-KEY --stdio
+qwen mcp add Framelink_Figma_MCP -e FIGMA_API_KEY=YOUR-KEY npx -y figma-developer-mcp --stdio
 ```
 
 **Manual Configuration**
@@ -535,7 +594,10 @@ Open `~/.qwen/settings.json` (user scope) or `.qwen/settings.json` (project scop
   "mcpServers": {
     "Framelink_Figma_MCP": {
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -552,7 +614,10 @@ Add this to your Roo Code MCP configuration file. See the [Roo Code MCP docs](ht
   "mcpServers": {
     "Framelink_Figma_MCP": {
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -594,7 +659,10 @@ Add this to your Visual Studio MCP configuration. See the [Visual Studio MCP doc
       "Framelink_Figma_MCP": {
         "type": "stdio",
         "command": "npx",
-        "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+        "args": ["-y", "figma-developer-mcp", "--stdio"],
+        "env": {
+          "FIGMA_API_KEY": "YOUR-KEY"
+        }
       }
     }
   }
@@ -613,8 +681,10 @@ Add this to your Visual Studio MCP configuration. See the [Visual Studio MCP doc
 {
   "Framelink_Figma_MCP": {
     "command": "npx",
-    "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"],
-    "env": {},
+    "args": ["-y", "figma-developer-mcp", "--stdio"],
+    "env": {
+      "FIGMA_API_KEY": "YOUR-KEY"
+    },
     "working_directory": null,
     "start_on_launch": true
   }
@@ -636,7 +706,10 @@ Add this to your Windsurf MCP config file. See the [Windsurf MCP docs](https://d
   "mcpServers": {
     "Framelink_Figma_MCP": {
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -654,7 +727,10 @@ Add this to your Zed `settings.json`. See the [Zed Context Server docs](https://
     "Framelink_Figma_MCP": {
       "source": "custom",
       "command": "npx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -672,7 +748,10 @@ Add this to your Zed `settings.json`. See the [Zed Context Server docs](https://
 ```json
 {
   "command": "npx",
-  "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+  "args": ["-y", "figma-developer-mcp", "--stdio"],
+  "env": {
+    "FIGMA_API_KEY": "YOUR-KEY"
+  }
 }
 ```
 
@@ -697,7 +776,10 @@ On Windows, `npx` is a batch file (`npx.cmd`) and cannot be run directly by most
   "mcpServers": {
     "Framelink_Figma_MCP": {
       "command": "cmd",
-      "args": ["/c", "npx", "-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["/c", "npx", "-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -716,7 +798,10 @@ If you prefer an alternative runtime to Node.js, you can use Bun or Deno to run 
   "mcpServers": {
     "Framelink_Figma_MCP": {
       "command": "bunx",
-      "args": ["-y", "figma-developer-mcp", "--figma-api-key=YOUR-KEY", "--stdio"]
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
@@ -734,9 +819,11 @@ If you prefer an alternative runtime to Node.js, you can use Bun or Deno to run 
         "--allow-env",
         "--allow-net",
         "npm:figma-developer-mcp",
-        "--figma-api-key=YOUR-KEY",
         "--stdio"
-      ]
+      ],
+      "env": {
+        "FIGMA_API_KEY": "YOUR-KEY"
+      }
     }
   }
 }
